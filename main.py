@@ -1,57 +1,63 @@
-#!/usr/bin/env python3
-"""Warm Shoes, Eye Contact.
+"""Warm Shoes, Eye Contact — one-line excuse entry.
 
-Entry for the make.fun one-line competition:
-"The Funniest One-Line Excuse for Being Late Because Your Cat Sat on
-Your Shoes".
-
-The program writes exactly one line of UTF-8 text to
-``/output/entry.txt`` (falling back to a local ``entry.txt`` when the
-output directory is not available, e.g. during a local test run).
+The entry is assembled from its narrative beats so each beat can be
+reviewed on its own: the readiness, the cat's occupation of the warm
+shoes, the held eye contact, the rejected appeal, and the verdict on
+the meeting. Joined in order they reproduce the submitted line exactly.
 """
 
-from pathlib import Path
+# Beat 1: the speaker was, in fact, ready on time.
+OPENING = "I was ready on time,"
 
-# The excuse itself. A cat, a pair of warm shoes, unbroken eye
-# contact, and an appeal process that was never going to succeed.
-ENTRY = (
-    "I was ready on time, but my cat sat on my warm shoes, held eye contact, "
-    "and rejected every appeal; the meeting was apparently optional."
-)
+# Beat 2: the obstruction — a cat settled on warm shoes.
+OBSTRUCTION = "but my cat sat on my warm shoes,"
 
+# Beat 3: the standoff — unbroken eye contact.
+STANDOFF = "held eye contact,"
+
+# Beat 4: due process was attempted and denied.
+APPEAL = "and rejected every appeal;"
+
+# Beat 5: the ruling that followed from the cat's decision.
+VERDICT = "the meeting was apparently optional."
+
+# The beats in story order; a single space joins neighbouring beats.
+BEATS = (OPENING, OBSTRUCTION, STANDOFF, APPEAL, VERDICT)
+
+
+def build_entry():
+    """Join the narrative beats into the final one-line entry."""
+    return " ".join(BEATS)
+
+
+# Competition limits for the entry line, in characters.
 MIN_LENGTH = 1
 MAX_LENGTH = 159
 
+# Where the grader expects the finished entry.
+OUTPUT_PATH = "/output/entry.txt"
 
-def validate(text: str) -> str:
-    """Return ``text`` unchanged if it satisfies the entry rules."""
-    if "\n" in text or "\r" in text:
+
+def validate_entry(entry):
+    """Check the entry is a single line within the length limits."""
+    if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
-    if not text.strip():
-        raise ValueError("entry must not be only white space")
-    if not MIN_LENGTH <= len(text) <= MAX_LENGTH:
+    if not MIN_LENGTH <= len(entry) <= MAX_LENGTH:
         raise ValueError(
-            f"entry must be {MIN_LENGTH}-{MAX_LENGTH} characters, "
-            f"got {len(text)}"
+            "entry length %d outside %d-%d" % (len(entry), MIN_LENGTH, MAX_LENGTH)
         )
-    # Round-trip through UTF-8 so encoding problems surface here,
-    # not in the sealed scorer.
-    text.encode("utf-8").decode("utf-8")
-    return text
+    return entry
 
 
-def output_path() -> Path:
-    """Prefer the competition output directory when it exists."""
-    competition_dir = Path("/output")
-    if competition_dir.is_dir():
-        return competition_dir / "entry.txt"
-    return Path(__file__).resolve().parent / "entry.txt"
+def main():
+    """Build, validate, and write the entry for the grader."""
+    import os
 
-
-def main() -> None:
-    text = validate(ENTRY)
-    destination = output_path()
-    destination.write_text(text, encoding="utf-8")
+    entry = validate_entry(build_entry())
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(entry + "\n")
+    print(len(entry))
 
 
 if __name__ == "__main__":
