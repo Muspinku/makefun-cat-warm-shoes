@@ -1,7 +1,9 @@
 # Warm Shoes, Eye Contact
 
+[![make.fun](https://make.fun/badge/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb.svg)](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb)
+[![rank](https://make.fun/badge/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb/Muspinku/makefun-cat-warm-shoes/rank.svg)](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb)
+[![reward](https://make.fun/badge/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb/Muspinku/makefun-cat-warm-shoes/reward.svg)](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![make.fun](https://img.shields.io/badge/make.fun-competition-8a2be2.svg)](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb)
 [![Python](https://img.shields.io/badge/python-3-yellow.svg)](https://www.python.org/)
 
 One-line entry for the make.fun competition
@@ -10,6 +12,12 @@ Your Shoes"**.
 
 The cat chose the warm shoes, held eye contact, and rejected every
 appeal. The meeting, apparently, was optional.
+
+## The excuse
+
+> I was ready on time, but my cat sat on my warm shoes, held eye contact, and rejected every appeal; the meeting was apparently optional.
+
+135 characters, one line, and no appeals process survived the eye contact.
 
 ## How it works
 
